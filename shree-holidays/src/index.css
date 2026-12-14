@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THEME — "Ocean & Violet"
+   Ocean blue + light sky blue + royal purple. Change colours here and the whole
+   website follows.
+   ============================================================ */
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* midnight navy (backgrounds) */
+  --color-ocean-50: #ecf9ff;
+  --color-ocean-100: #cfeefc;
+  --color-ocean-400: #5cc6f0;
+  --color-ocean-500: #1f9bd6;
+  --color-ocean-700: #0e6a9e;
+  --color-ocean-900: #0a4f7c;
+  --color-ocean-950: #073b61;
+
+  /* vermilion accent */
+  --color-sun-400: #a98bff;
+  --color-sun-500: #8b5cf6;
+  --color-sun-600: #6d3fd8;
+
+  /* antique gold */
+  --color-gold-400: #8fdcff;
+  --color-gold-500: #4cc2f2;
+
+  /* twilight purple */
+  --color-dusk-400: #b79cff;
+  --color-dusk-500: #7a52d6;
+  --color-dusk-900: #2a1b6b;
+
+  --color-sand: #eef8ff;
+  --color-sand-2: #dcefff;
+
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-marquee-rev: marquee-rev 55s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-drift: drift 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee-rev {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-16px) rotate(var(--r, 0deg)); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes drift {
+    from { transform: translateX(-10%); }
+    to { transform: translateX(110%); }
+  }
+}
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 70px; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ocean-950);
+  color: #ecf9ff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--color-sun-500); color: white; }
+
+/* thin luxury scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ocean-950); }
+::-webkit-scrollbar-thumb { background: #1f7fb5; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-sun-500); }
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-gold-400), var(--color-sun-400) 55%, #c9a8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.5);
+}
+
+.shimmer-btn {
+  background-image: linear-gradient(110deg, var(--color-gold-400) 20%, #e6f8ff 40%, var(--color-sun-400) 60%, var(--color-gold-400) 80%);
+  background-size: 300% 100%;
+  animation: shimmer 4s linear infinite;
+}
+
+/* faint starfield used on dark sections */
+.stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1px 1px at 78% 14%, rgba(255,255,255,.45), transparent),
+    radial-gradient(1.5px 1.5px at 44% 62%, rgba(255,255,255,.4), transparent),
+    radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 28% 86%, rgba(255,255,255,.35), transparent),
+    radial-gradient(1.5px 1.5px at 62% 38%, rgba(255,255,255,.4), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
